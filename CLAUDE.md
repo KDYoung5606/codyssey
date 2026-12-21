@@ -11,23 +11,28 @@ codyssey/
 ├── CLAUDE.md
 ├── README.md
 ├── .gitignore
-├── week1/
-│   ├── codyssey_1_1/
-│   ├── codyssey_1_2/
-│   └── ...
-├── week2/
-│   ├── codyssey_2_1/
-│   └── ...
-└── ...
+├── prep_course/                  # 연수과정
+│   ├── week1/
+│   │   ├── codyssey_1_1/
+│   │   └── ...
+│   └── week2/
+│       ├── codyssey_2_1/
+│       └── ...
+└── main_course/                  # 본과정
+    ├── mission01_change_log_agent/
+    ├── mission02_ad_video/
+    └── ...
 ```
 
-- 최상위는 `week{N}` (주 단위).
-- 그 하위는 `codyssey_{주차}_{번호}` (세부 과제 단위).
-- 새 과제를 시작할 때 해당 주차 폴더가 없으면 먼저 만든다.
-- 폴더 이름은 소문자, 언더스코어만 사용한다. 공백·한글 금지.
+- 최상위는 과정 단위: 연수과정 `prep_course/`, 본과정 `main_course/`.
+- 연수과정: `prep_course/week{N}/codyssey_{주차}_{번호}` (주차 → 세부 과제).
+- 본과정: `main_course/mission{두 자리 번호}_{짧은 영어 주제}` (예: `mission04_xxx`).
+- `_common` 이 붙은 폴더는 통합 전 공통 저장소에 먼저 올렸던 결과물이다.
+- 새 과제를 시작할 때 해당 상위 폴더가 없으면 먼저 만든다.
+- 폴더 이름은 소문자, 숫자, 언더스코어만 사용한다. 공백·한글 금지.
 
 ## 과제 폴더 규칙
-- 각 `codyssey_N_M/` 폴더는 **독립적으로 빌드·실행 가능**해야 한다.
+- 각 과제 폴더(`codyssey_N_M/`, `missionNN_*/`)는 **독립적으로 빌드·실행 가능**해야 한다.
 - 각 과제 폴더에는 반드시 `README.md`를 둔다. 내용:
   - 과제 목표 (한두 줄)
   - 실행 방법
@@ -37,7 +42,7 @@ codyssey/
 
 ## Git 브랜치 전략
 - `main`: 항상 정상 동작하는 상태만 유지.
-- 과제 단위로 브랜치를 만든다: `codyssey_{주차}_{번호}` (예: `codyssey_1_1`).
+- 과제 단위로 브랜치를 만든다: 연수 `codyssey_{주차}_{번호}` (예: `codyssey_1_1`), 본과정 `mission{NN}` (예: `mission04`).
 - 작업 완료 후 PR을 만들어 `main`에 머지한다 (squash merge 권장).
 - 머지 후 작업 브랜치는 삭제한다.
 
@@ -45,7 +50,7 @@ codyssey/
 형식: `type(scope): 설명`
 
 - type: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`
-- scope: 과제 번호 (예: `1_1`)
+- scope: 과제 번호 (연수 예: `1_1`, 본과정 예: `m04`)
 - 설명은 한 줄, 한국어 가능, 마침표 없음.
 
 예시:
@@ -67,7 +72,7 @@ codyssey/
 - 브랜치 이름과 커밋 형식은 이 문서의 규칙을 따른다 (스킬의 `feature/...`, `type: 내용` 형식은 ArtHere 전용).
 
 ## PR 양식
-- 제목: `[codyssey_{주차}_{번호}] 한 줄 요약`
+- 제목: `[codyssey_{주차}_{번호}] 한 줄 요약` (본과정은 `[mission{NN}] 한 줄 요약`)
 - 본문은 `.github/pull_request_template.md`의 항목을 그대로 쓰고 내용을 채운다. 빈 항목을 남기지 않는다(없으면 "없음").
   - 작업 내용: 한 일을 3~5줄로.
   - 이유 / 접근 방식: 왜 이렇게 했는지.
