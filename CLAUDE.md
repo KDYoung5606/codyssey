@@ -18,15 +18,18 @@ codyssey/
 │   └── week2/
 │       ├── codyssey_2_1/
 │       └── ...
-└── main_course/                  # 본과정
-    ├── mission01_change_log_agent/
-    ├── mission02_ad_video/
-    └── ...
+├── main_course/                  # 본과정
+│   ├── mission01_change_log_agent/
+│   ├── mission02_ad_video/
+│   └── ...
+└── seminar/                      # 세미나
+    └── seminar_c_social_content/
 ```
 
-- 최상위는 과정 단위: 연수과정 `prep_course/`, 본과정 `main_course/`.
+- 최상위는 과정 단위: 연수과정 `prep_course/`, 본과정 `main_course/`, 세미나 `seminar/`.
 - 연수과정: `prep_course/week{N}/codyssey_{주차}_{번호}` (주차 → 세부 과제).
 - 본과정: `main_course/mission{두 자리 번호}_{짧은 영어 주제}` (예: `mission04_xxx`).
+- 세미나: `seminar/seminar_{영문 한 글자}_{짧은 영어 주제}` (예: `seminar_c_social_content`).
 - `_common` 이 붙은 폴더는 통합 전 공통 저장소에 먼저 올렸던 결과물이다.
 - 새 과제를 시작할 때 해당 상위 폴더가 없으면 먼저 만든다.
 - 폴더 이름은 소문자, 숫자, 언더스코어만 사용한다. 공백·한글 금지.
